@@ -77,7 +77,7 @@ Install steps for Ubuntu 16.04:
     05 */2 * * * /usr/local/bin/appstream-extractor.sh
     ```
 
-6. Create some folders required by linux-store-frontend and 
+6. Create some folders required by linux-store-frontend 
 
     ```
     mkdir -p /var/www/main-store/apps
