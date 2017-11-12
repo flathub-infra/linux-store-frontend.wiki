@@ -111,13 +111,18 @@ Install steps for Ubuntu 16.04:
     vi linux-store-backend-passwords.yml
     ```
 
-8. Run the application!
+9. Run the application!
 
     ```
     # Run the docker-compose file to execute all the docker images
     cd /opt/linux-store
+
+    # Download docker images
+    docker-compose pull
+
+    # Start the webapp starting all the required containers with docker-compose
     docker-compose up -d
-    
+
     # After few seconds everything should be working
     docker ps
 
@@ -135,7 +140,7 @@ Install steps for Ubuntu 16.04:
 
 
 
-9. Make docker-compose run automatically at server startup
+10. Make docker-compose run automatically at server startup
 
     ```
     crontab -e
