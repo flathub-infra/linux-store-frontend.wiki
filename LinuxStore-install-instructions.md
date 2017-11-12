@@ -114,13 +114,11 @@ Install steps for Ubuntu 16.04:
 9. Run the application!
 
     ```
-    # Run the docker-compose file to execute all the docker images
-    cd /opt/linux-store
-
     # Download docker images
+    cd /opt/linux-store
     docker-compose pull
 
-    # Start the webapp starting all the required containers with docker-compose
+    # Start the webapp starting all the required containers
     docker-compose up -d
 
     # After few seconds everything should be working
