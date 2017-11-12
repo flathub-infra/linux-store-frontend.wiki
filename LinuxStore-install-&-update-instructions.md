@@ -136,9 +136,18 @@ Install steps for Ubuntu 16.04:
     * Webapp: http://yourservername
     * API: http://yourservername/api/v1/apps
 
+10 Updating the application to a newer version
+
+    We pull the docker images from docker Hub and restart everything:
+    ```
+    cd /opt/linux-store
+    docker-compose pull
+    docker-compose down --remove-orphans
+    docker-compose up -d
+    ```
 
 
-10. Make docker-compose run automatically at server startup
+11. Make docker-compose run automatically at server startup
 
     ```
     crontab -e
