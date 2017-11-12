@@ -73,14 +73,74 @@ Install steps for Ubuntu 16.04:
     ```
 
     ```
-    # Add this line to execute the script every 2 hours at XX:07
-    07 */2 * * * /usr/local/bin/appstream-extractor.sh
+    # Add this line to execute the script every 2 hours at XX:05
+    05 */2 * * * /usr/local/bin/appstream-extractor.sh
     ```
 
-6. Create linux-store-frontend required folders
+6. Create some folders required by linux-store-frontend and 
 
     ```
     mkdir -p /var/www/main-store/apps
     mkdir -p /var/www/main-store/icons
+    ```
+
+6. Download database stub
+
+    Before running the PostgreSQL database we are going to download the database files with all the tables already     created. 
+
+    ```
+    # Download postgresql-docker.tar.gz and uncompress it to /var/lib/postgresql-docker
+
+    # Inside the folder postgresql-docker you should find the "data" folder 
+    ls /var/lib/postgresql-docker
+
+    data
+    ```
+
+8. Download LinuxStore docker-compose and password files
+
+    ```
+    # Create conf folder and download example files
+    mkdir -p /opt/linux-store
+    cd /opt/linux-store
+    wget https://raw.githubusercontent.com/jgarciao/linux-store-backend/master/conf/docker-compose.yml
+    wget https://raw.githubusercontent.com/jgarciao/linux-store-backend/master/conf/linux-store-backend-passwords.yml
+
+    # IMPORTANT: edit the files and set the correct password for the database
+    vi docker-compose.yml
+    vi linux-store-backend-passwords.yml
+    ```
+
+8. Run the application!
+
+    ```
+    # Run the docker-compose file to execute all the docker images
+    cd /opt/linux-store
+    docker-compose up -d
+    
+    # After few seconds everything should be working
+    docker ps
+
+    CONTAINER ID        IMAGE                           COMMAND                  CREATED             STATUS              PORTS                     NAMES
+    8a577f2ed39c        jgarciao/linux-store-frontend   "nginx -g 'daemon ..."   3 days ago          Up 3 days           0.0.0.0:80->80/tcp        linuxstoreproduction_frontend_1
+    56ce353bd47a        jgarciao/linux-store-backend    "sh -c 'java $JAVA..."   3 days ago          Up 3 days           0.0.0.0:32771->8080/tcp   linuxstoreproduction_backend2_1
+    6fb2d32561eb        jgarciao/linux-store-backend    "sh -c 'java $JAVA..."   3 days ago          Up 3 days           0.0.0.0:32770->8080/tcp   linuxstoreproduction_backend1_1
+    10a36de0dd32        postgres:9.6-alpine             "docker-entrypoint..."   3 days ago          Up 3 days           0.0.0.0:5432->5432/tcp    linuxstoreproduction_postgresdb_1
+
+    ```
+
+    Tests links:
+    * Webapp: http://yourservername
+    * API: http://yourservername/api/v1/apps
+
+
+
+9. Make docker-compose run automatically at server startup
+
+    ```
+    crontab -e
+
+    # Launch containers after reboot
+    @reboot (sleep 30s ; cd /opt/linux-store/ ; /usr/local/bin/docker-compose up -d )&
     ```
 
