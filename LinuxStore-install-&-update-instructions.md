@@ -84,7 +84,7 @@ Install steps for Ubuntu 16.04:
     mkdir -p /var/www/main-store/icons
     ```
 
-6. Download database stub
+7. Download database stub
 
     Before running the PostgreSQL database we are going to download the database files with all the tables already     created. 
 
@@ -136,9 +136,9 @@ Install steps for Ubuntu 16.04:
     * Webapp: http://yourservername
     * API: http://yourservername/api/v1/apps
 
-10 Updating the application to a newer version
+10. Update the application to a newer version
 
-    We pull the docker images from docker Hub and restart everything:
+    To update LinuxStore we pull the newer docker images from Docker Hub and restart everything:
     ```
     cd /opt/linux-store
     docker-compose pull
