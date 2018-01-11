@@ -73,8 +73,8 @@ Install steps for Ubuntu 16.04:
     ```
 
     ```
-    # Add this line to execute the script every 2 hours at XX:05
-    05 */2 * * * /usr/local/bin/appstream-extractor.sh
+    # Add this line to execute the script every 5 mins
+    */5 * * * * /usr/local/bin/appstream-extractor.sh
     ```
 
 6. Create some folders required by linux-store-frontend 
