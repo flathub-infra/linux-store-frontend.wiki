@@ -1,1 +1,1 @@
-[[LinuxStore-install-instructions]]
+[[LinuxStore-install-&-update-instructions]]
